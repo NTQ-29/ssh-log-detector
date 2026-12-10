@@ -1,15 +1,13 @@
-</> YAML 
+name: Detector tests
 
-name: Detector tests 
-
-on: [push, pull_requests] 
+on: [push, pull_request]
 
 jobs:
-  test: 
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        with: 
+        with:
           python-version: "3.14"
       - run: python -m unittest discover -v
