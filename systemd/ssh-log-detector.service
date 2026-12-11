@@ -1,0 +1,6 @@
+[Unit]
+Description=SSH log detector demo
+
+[Service]
+WorkingDirectory=%h/ssh-log-detector
+ExecStart=/bin/bash -o pipefail -c 'journalctl -t ssh-detector-demo -n 0 -f --no-pager -o json | python3 -u journal_probe.py'
